@@ -1,14 +1,14 @@
 
 ---
 
-## 🏗️ 6. Page 3: **Architecture**
+🏗️ 6. Page 3: **Architecture
 
 Title: “Architecture”
 
 ```markdown
-# System Architecture
+System Architecture
 
-## Overview
+Overview
 The Fitness Tracker API is built using ASP.NET Core Minimal APIs for simplicity and modularity.
 
 Layers
@@ -16,7 +16,7 @@ Layers
 - Business Logic Layer – Processes calorie, exercise, and progress data (to be expanded in v1.0)
 - Data Access Layer – Placeholder for database integration (e.g., MongoDB or SQL)
 
-### Key Components
+Key Components
 | Component | Description |
 |------------|-------------|
 | `Program.cs` | Defines routes, endpoints, and Swagger configuration |
