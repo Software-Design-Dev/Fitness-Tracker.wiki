@@ -4,7 +4,7 @@ Prerequisites
 - .NET 8.0 SDK
 - Visual Studio 2022 or VS Code
 - Git installed
-- Optional: Docker Desktop
+- Docker Desktop
 
 Clone the Repository
 ```bash
