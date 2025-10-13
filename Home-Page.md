@@ -1,6 +1,6 @@
 🏋️‍♂️ Fitness Tracker Application – Developer Documentation
 Version: v0.1.0 (Midterm)  
-Technical Writer:** Jordan Broomfield  
+Technical Writer: Jordan Broomfield  
 Date: October 13, 2025  
 
 Overview
