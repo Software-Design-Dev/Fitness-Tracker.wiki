@@ -6,7 +6,11 @@ Prerequisites
 - Git installed
 - Optional: Docker Desktop
 
-## Clone the Repository
+Clone the Repository
 ```bash
 git clone https://github.com/<JordanB04>/FitnessTracker.git
 cd FitnessTracker
+
+docker build -t fitnesstracker-api .
+docker run -p 8080:8080 fitnesstracker-api
+
