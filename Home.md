@@ -1,23 +1,97 @@
-Welcome to the Fitness-Tracker wiki!
+# 🏋️‍♀️ Fitness Tracker Application
 
-🏋️‍♂️ Fitness Tracker Application – Developer Documentation Version: v0.1.0 (Midterm)
-Technical Writer: Jordan Broomfield
-Date: October 13, 2025
+### 👨‍💻 Created by: Jordan Broomfield  
+**Course:** CSCI 487 – Software Design & Development  
+**Instructor:** Mr. Benjamin Standfield  
+**Semester:** Fall 2025  
 
-Overview The Fitness Tracker Application is a .NET 8 Web API designed to help users log calories, exercises, and monitor daily progress while receiving health and fitness suggestions.
+---
 
-This documentation is intended for developers maintaining or extending the project. It provides technical setup, coding standards, and release workflows.
+## 🧠 Overview
+The **Fitness Tracker** is a health-focused application that helps users monitor their calorie intake, log meals, and receive personalized exercise recommendations based on their profile.  
+This project demonstrates backend design, API documentation, Docker deployment, and proper technical documentation using the **ASP.NET Core Web API** framework.
 
-Project Goals
+The system was developed as part of the **CSCI 487 Midterm Project** to showcase skills in backend development, software documentation, and collaborative workflow through GitHub.
 
-Enable secure user authentication (register/login/logout)
-Support calorie & exercise logging
-Provide daily, weekly, and monthly progress tracking
-Offer AI-based exercise and meal suggestions
-Repository Structure FitnessTracker/ │ ├── FitnessTracker.Api.csproj API project definition ├── Program.cs API entry point ├── Dockerfile Container setup ├── README.md High-level summary └── /docs Documentation files
+---
 
-Current Release
+## 🚀 Key Features
+- 🔐 **User Authentication** – Secure login with JWT tokens  
+- 🍎 **Calorie Logging** – Track daily meals and calories  
+- 📈 **Progress History** – View stored calorie entries over time  
+- 🏋️ **Exercise Suggestions** – Auto-generated workout plans  
+- 💾 **Data Models** – Manage user profiles and food logs  
+- 🧪 **Testing** – Includes automated `Test.cs` and `/health` endpoint checks  
+- 🐳 **Docker Integration** – Runs in a containerized environment for easy deployment  
 
-Version: 0.1.0 (Midterm)
-Release Date: October 13, 2025
-Next Milestone: 1.0.0 (Final – December 2025)
+---
+
+## 🧱 Technology Stack
+| Layer | Technology | Description |
+|-------|-------------|-------------|
+| **Backend** | ASP.NET Core 8.0 (C#) | RESTful Web API architecture |
+| **Language** | C# / .NET 8.0 SDK | Core programming and runtime environment |
+| **Testing** | xUnit + FluentAssertions | Unit and integration testing |
+| **Documentation** | Swagger (OpenAPI 3.0) | Auto-generated API docs |
+| **Containerization** | Docker | For consistent deployment and runtime |
+| **IDE** | Visual Studio 2022 / VS Code | Development & debugging |
+| **Version Control** | Git / GitHub | Collaboration and Wiki documentation |
+
+---
+
+## 🧩 Project Objectives
+1. Design and implement a working REST API backend in C#.  
+2. Demonstrate authentication, CRUD operations, and JSON responses.  
+3. Apply structured software architecture using controllers, services, and models.  
+4. Containerize the application with Docker for consistent deployment.  
+5. Produce clear API documentation, a user manual, and a developer guide on GitHub Wiki.
+
+---
+
+## 🧭 Architecture Summary
+The system follows a **three-layer architecture**:
+1. **Controllers** – Handle HTTP requests and responses.  
+2. **Services** – Business logic for calorie tracking and exercises.  
+3. **Models / Data Access** – Defines entities (User, CalorieEntry, ExerciseSuggestion).  
+
+📖 See the full [[Architecture]] page for details and a diagram.
+
+---
+
+## 🧪 API Testing
+The backend includes a dedicated **Health Endpoint (`/health`)** and unit tests under the `FitnessTracker.Tests` project.  
+Endpoints are verified using **xUnit**, **Swagger**, and **Postman**.
+
+---
+
+## 🐳 Deployment
+The Fitness Tracker API can run either locally or inside a **Docker container** using the provided `Dockerfile`.
+
+**Commands:**
+```bash
+docker build -t fitness-tracker-api .
+docker run -p 8080:8080 fitness-tracker-api
+
+Deliverables
+
+✅ API Documentation – Endpoints, methods, and responses
+✅ User Manual – Step-by-step guide (PDF & Word)
+✅ Developer Guidelines – Setup + run instructions on GitHub Wiki
+✅ Docker Deployment – Reproducible runtime
+✅ Testing Documentation – xUnit and manual tests
+
+📚 Wiki Navigation
+
+* Getting Started
+* Architecture
+* Run Instructions
+* Testing Guide
+* API Reference
+* Third-Party Reference
+* Developer Notes
+
+📫 Contact / Credits
+
+Technical Writer & Developer: Jordan Broomfield
+Instructor: Mr. Benjamin Standfield
+Course: CSCI 487 – Software Design & Development
