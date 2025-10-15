@@ -1,155 +1,55 @@
 
 ---
 
-## 🧪 **Testing Guide**
+## 🧪 **Testing Guide (C# Version)**
 ```markdown
-# Testing Guide
-
-### 🧠 Purpose
-This page describes how to test the Fitness Tracker API and verify that endpoints are functioning correctly.
-
----
-
-## 🧩 Run Automated Tests
-A placeholder test script is already included:
-```bash
-npm test
-
----
-
-✅ Login Test
-
-POST /api/auth/login
-{
-  "email": "demo@example.com",
-  "password": "password"
-}
-
-Expected Response:
-{
-  "success": true,
-  "token": "<JWT_TOKEN>"
-}
-
----
-✅ Log Calories
-
-POST /api/calories
-Headers:
-
-Authorization: Bearer <JWT_TOKEN>
-
-{
-  "mealType": "breakfast",
-  "calories": 320,
-  "notes": "Eggs and toast"
-}
-
----✅ View History
-
-GET /api/calories
-Headers:
-
-Authorization: Bearer <JWT_TOKEN>
-
----
-✅ Suggest Exercises
-
-GET /api/exercises/suggest
-Headers:
-
-Authorization: Bearer <JWT_TOKEN>
-
-Response:
-[
-  { "exerciseName": "Brisk Walk", "durationMinutes": 30, "estimatedCalories": 120 }
-]
-
-
----
-
-## 🌐 **API Reference**
-```markdown
-# API Reference
+# Testing Guide (.NET / C#)
 
 ### 🧠 Overview
-Below are all REST API endpoints used in the Fitness Tracker app, including methods, parameters, authentication, and example responses.
-
-> Base URL: `http://localhost:3000/api`
+This page describes how to run and structure tests for the Fitness Tracker API.
 
 ---
 
-## 🔐 Authentication
-### POST `/auth/login`
-**Description:** Logs in a user and returns a JWT token.  
-**Method:** POST  
-**Body:**
-```json
+## 🧩 Test Framework
+The project uses **xUnit** for unit and integration testing, located in:
+
+
+Each test class corresponds to a feature (e.g., AuthenticationTests, CalorieTests).
+
+---
+
+## 🧪 Run All Tests
+From the solution root, run:
+```bash
+dotnet test
+
+Test Run Successful.
+Total tests: 8
+Passed: 8
+
+🧠 Example: Health Endpoint Test
+[Fact]
+public async Task Health_Endpoint_Returns_OK()
 {
-  "email": "demo@example.com",
-  "password": "password"
+    var client = _factory.CreateClient();
+    var response = await client.GetAsync("/health");
+    response.EnsureSuccessStatusCode();
 }
 
-{
-  "success": true,
-  "token": "<JWT_TOKEN>"
-}
+🔍 Manual API Testing
 
-POST /calories
+Use Swagger or Postman to manually test endpoints:
 
-Description: Logs a new calorie entry for the current day.
-Auth: Required (Bearer <token>)
-Body:
+GET /health → returns “Healthy”
 
-{
-  "mealType": "lunch",
-  "calories": 600,
-  "notes": "Chicken wrap and fruit"
-}
+POST /api/auth/login → returns JWT
 
-{
-  "id": "c1",
-  "message": "Entry created"
-}
+POST /api/calories → logs calories
 
-GET /calories
+GET /api/exercises/suggest → retrieves exercise suggestions
 
-Description: Retrieves the user’s calorie history.
-Auth: Required (Bearer <token>)
-Query Parameters:
-
-startDate — filter results after this date
-
-endDate  — filter results before this date
-
-Response:
-
-[
-  {
-    "id": "c1",
-    "date": "2025-10-15",
-    "mealType": "breakfast",
-    "calories": 300,
-    "notes": "Oatmeal"
-  }
-]
-
-🏋️ Suggested Exercises
-GET /exercises/suggest
-
-Description: Provides exercise suggestions based on user profile.
-Auth: Required (Bearer <token>)
-Response:
-
-[
-  {
-    "exerciseName": "Jogging",
-    "durationMinutes": 25,
-    "estimatedCalories": 220
-  }
-]
-
-
-
-
-
+⚙️ Troubleshooting Tests
+Problem:                      Solution:
+Test Project not found       Check .csproj path in test command
+Failing HTTP test            Ensure API project is running or use WebApplicationFactory
+JWT token expired            Generate new token via /auth/login
