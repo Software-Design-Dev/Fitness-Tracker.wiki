@@ -53,3 +53,73 @@ Problem:                      Solution:
 Test Project not found       Check .csproj path in test command
 Failing HTTP test            Ensure API project is running or use WebApplicationFactory
 JWT token expired            Generate new token via /auth/login
+
+## 🔐 Authentication
+### POST `/api/auth/login`
+Authenticates a user and returns a JWT token.
+
+**Request Body**
+```json
+{
+  "email": "demo@example.com",
+  "password": "password"
+}
+Response
+
+json
+Copy code
+{
+  "success": true,
+  "token": "<JWT_TOKEN>"
+}
+
+🍎 Calorie Logging
+POST /api/calories
+
+Logs a new calorie entry.
+
+Auth Required: ✅ Bearer Token
+Request Body
+
+{
+  "mealType": "lunch",
+  "calories": 600,
+  "notes": "Chicken wrap"
+
+
+{
+  "id": "c1",
+  "message": "Entry created"
+}
+
+GET /api/calories
+
+Retrieves calorie history for the current user.
+
+Auth Required: ✅ Bearer Token
+Query Parameters
+
+[
+  { "id": "c1", "date": "2025-10-15", "mealType": "breakfast", "calories": 350 }
+]
+
+🏋️ Suggested Exercises
+GET /api/exercises/suggest
+
+Generates workout recommendations.
+
+Auth Required: ✅ Bearer Token
+Response
+
+[
+  { "exerciseName": "Jogging", "durationMinutes": 25, "estimatedCalories": 220 }
+]
+
+💓 Health Check
+GET /health
+
+Confirms API status.
+
+Response
+
+Healthy
