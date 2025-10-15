@@ -66,4 +66,90 @@ Response:
 ]
 
 
+---
+
+## 🌐 **API Reference**
+```markdown
+# API Reference
+
+### 🧠 Overview
+Below are all REST API endpoints used in the Fitness Tracker app, including methods, parameters, authentication, and example responses.
+
+> Base URL: `http://localhost:3000/api`
+
+---
+
+## 🔐 Authentication
+### POST `/auth/login`
+**Description:** Logs in a user and returns a JWT token.  
+**Method:** POST  
+**Body:**
+```json
+{
+  "email": "demo@example.com",
+  "password": "password"
+}
+
+{
+  "success": true,
+  "token": "<JWT_TOKEN>"
+}
+
+POST /calories
+
+Description: Logs a new calorie entry for the current day.
+Auth: Required (Bearer <token>)
+Body:
+
+{
+  "mealType": "lunch",
+  "calories": 600,
+  "notes": "Chicken wrap and fruit"
+}
+
+{
+  "id": "c1",
+  "message": "Entry created"
+}
+
+GET /calories
+
+Description: Retrieves the user’s calorie history.
+Auth: Required (Bearer <token>)
+Query Parameters:
+
+startDate — filter results after this date
+
+endDate  — filter results before this date
+
+Response:
+
+[
+  {
+    "id": "c1",
+    "date": "2025-10-15",
+    "mealType": "breakfast",
+    "calories": 300,
+    "notes": "Oatmeal"
+  }
+]
+
+🏋️ Suggested Exercises
+GET /exercises/suggest
+
+Description: Provides exercise suggestions based on user profile.
+Auth: Required (Bearer <token>)
+Response:
+
+[
+  {
+    "exerciseName": "Jogging",
+    "durationMinutes": 25,
+    "estimatedCalories": 220
+  }
+]
+
+
+
+
 
