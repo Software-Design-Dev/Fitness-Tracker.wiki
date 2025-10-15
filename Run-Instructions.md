@@ -22,18 +22,9 @@ http://localhost:8080
 docker build -t fitness-tracker-api .
 docker run -p 8080:8080 fitness-tracker-api
 
-<html>
-<body>
-<!--StartFragment--><html><head></head><body>
-Error | Cause | Fix
--- | -- | --
-Port already in use | Another app is using port 8080 | Change port in launchSettings.json
-dotnet not recognized | .NET SDK not installed | Install from https://dotnet.microsoft.com/download
-Build failed | Missing NuGet packages | Run dotnet restore
-
-</body></html><!--EndFragment-->
-</body>
-</html>
-
+Error:                     Cause:                            Fix:
+Port Already in use     Another App using port 8080   Change port in launch.settings.json
+Dotnet not recognized      .NET SDK not installed  https://dotnet.microsoft.com/download  
+Build Failed               Missing NuGet packages  Run dotnet restore
 
 
