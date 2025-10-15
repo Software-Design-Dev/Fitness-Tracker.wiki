@@ -72,7 +72,6 @@ The Fitness Tracker API can run either locally or inside a **Docker container** 
 docker build -t fitness-tracker-api .
 docker run -p 8080:8080 fitness-tracker-api
 
----
 
 Deliverables
 
