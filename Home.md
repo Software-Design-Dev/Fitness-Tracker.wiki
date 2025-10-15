@@ -65,7 +65,6 @@ Endpoints are verified using **xUnit**, **Swagger**, and **Postman**.
 ---
 
 ## 🐳 Deployment
-The Fitness Tracker API can run either locally or inside a **Docker container** using the provided `Dockerfile`.
 
 **Commands:**
 ```bash
@@ -73,7 +72,7 @@ docker build -t fitness-tracker-api .
 docker run -p 8080:8080 fitness-tracker-api
 
 
-Deliverables
+📦 Deliverables
 
 ✅ API Documentation – Endpoints, methods, and responses
 ✅ User Manual – Step-by-step guide (PDF & Word)
@@ -83,13 +82,19 @@ Deliverables
 
 📚 Wiki Navigation
 
-* Getting Started
-* Architecture
-* Run Instructions
-* Testing Guide
-* API Reference
-* Third-Party Reference
-* Developer Notes
+[[Getting Started]]
+
+[[Architecture]]
+
+[[Run Instructions]]
+
+[[Testing Guide]]
+
+[[API Reference]]
+
+[[Third-Party References]]
+
+[[Developer Notes]]
 
 📫 Contact / Credits
 
