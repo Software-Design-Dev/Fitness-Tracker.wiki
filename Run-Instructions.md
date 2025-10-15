@@ -18,10 +18,13 @@ npm run dev
 Server Starts on:
 http://localhost:3000
 
+---
 
 ## 🔑 Demo Login
 email: demo@example.com
 password: password
+
+---
 
 #API URL Prefix
 🧩 API URL Prefix
@@ -36,7 +39,10 @@ All endpoints are under the /api prefix, for example:
 
 -GET /api/exercises/suggest
 
-## Common Errors
+---
+
+
+## 🧠Common Errors
 Error: Missing Token - Add Authorization: Bearer <token>
 Invalid Credentials  - Use Demo Account or register new user
 Port Already in Use  - Change PORT in .env
