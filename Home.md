@@ -63,15 +63,6 @@ The backend includes a dedicated **Health Endpoint (`/health`)** and unit tests 
 Endpoints are verified using **xUnit**, **Swagger**, and **Postman**.
 
 ---
-
-## 🐳 Deployment
-
-**Commands:**
-```bash
-docker build -t fitness-tracker-api .
-docker run -p 8080:8080 fitness-tracker-api
-
-
 📦 Deliverables
 
 ✅ API Documentation – Endpoints, methods, and responses
@@ -101,3 +92,12 @@ docker run -p 8080:8080 fitness-tracker-api
 Technical Writer & Developer: Jordan Broomfield
 Instructor: Mr. Benjamin Standfield
 Course: CSCI 487 – Software Design & Development
+
+## 🐳 Deployment
+
+**Commands:**
+```bash
+docker build -t fitness-tracker-api .
+docker run -p 8080:8080 fitness-tracker-api
+
+
