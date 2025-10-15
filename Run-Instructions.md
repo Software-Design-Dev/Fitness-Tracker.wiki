@@ -1,48 +1,39 @@
-# Run Instructions
+# Run Instructions (.NET / C#)
 
 ### 🧠 Overview
-This page explains how to run the Fitness Tracker backend server after completing the setup steps.
+This page explains how to run the Fitness Tracker ASP.NET Core Web API locally or inside Docker.
 
 ---
 
-## 🚀 Start the Server
-From the project root:
+## 🚀 Running Locally
+
+1️⃣ Open the project in **Visual Studio** or **VS Code**  
+2️⃣ Make sure the **.NET SDK 8.0+** is installed:  
 ```bash
-cd server
-npm install
-npm run start
+dotnet --version
 
-Automatic Restart Development:
-npm run dev
+dotnet restore
+dotnet build
+dotnet run --project src/FitnessTracker.Api/FitnessTracker.Api.csproj
+http://localhost:8080
 
-Server Starts on:
-http://localhost:3000
+🧪 Run with Docker
 
----
+docker build -t fitness-tracker-api .
+docker run -p 8080:8080 fitness-tracker-api
 
-## 🔑 Demo Login
-email: demo@example.com
-password: password
+<html>
+<body>
+<!--StartFragment--><html><head></head><body>
+Error | Cause | Fix
+-- | -- | --
+Port already in use | Another app is using port 8080 | Change port in launchSettings.json
+dotnet not recognized | .NET SDK not installed | Install from https://dotnet.microsoft.com/download
+Build failed | Missing NuGet packages | Run dotnet restore
 
----
-
-#API URL Prefix
-🧩 API URL Prefix
-
-All endpoints are under the /api prefix, for example:
-
--POST /api/auth/login
-
--POST /api/calories
-
--GET /api/calories
-
--GET /api/exercises/suggest
-
----
+</body></html><!--EndFragment-->
+</body>
+</html>
 
 
-## 🧠Common Errors
-Error: Missing Token - Add Authorization: Bearer <token>
-Invalid Credentials  - Use Demo Account or register new user
-Port Already in Use  - Change PORT in .env
+
