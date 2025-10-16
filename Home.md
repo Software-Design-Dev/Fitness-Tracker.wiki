@@ -93,6 +93,10 @@ Technical Writer & Developer: Jordan Broomfield
 Instructor: Mr. Benjamin Standfield
 Course: CSCI 487 – Software Design & Development
 
+Quality Assurance: Ethan Johnson
+Instructor: Mr. Benjamin Standfield
+Course: CSCI 487 – Software Design & Development
+
 ## 🐳 Deployment
 
 **Commands:**
