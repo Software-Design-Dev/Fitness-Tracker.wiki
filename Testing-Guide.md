@@ -123,3 +123,59 @@ Confirms API status.
 Response
 
 Healthy
+
+
+
+Health Endpoint Test
+using System.Threading.Tasks;
+using Microsoft.AspNetCore.Mvc.Testing;
+using Xunit;
+
+namespace FitnessTracker.Tests
+{
+    public class HealthTests : IClassFixture<WebApplicationFactory<FitnessTracker.API.Program>>
+    {
+        private readonly WebApplicationFactory<FitnessTracker.API.Program> _factory;
+        public HealthTests(WebApplicationFactory<FitnessTracker.API.Program> factory) => _factory = factory;
+
+        [Fact]
+        public async Task Health_Endpoint_Returns_OK()
+        {
+            var client = _factory.CreateClient();
+            var response = await client.GetAsync("/health");
+            response.EnsureSuccessStatusCode();
+            var content = await response.Content.ReadAsStringAsync();
+            Assert.Equal("Healthy", content);
+        }
+    }
+}
+
+Docker Testing
+# Build Docker image
+docker build -t fitness-tracker-api .
+
+# Run container
+docker run -p 8080:8080 fitness-tracker-api
+
+CI/CD Integration
+name: CI - Build & Test
+
+on:
+  push:
+    branches: [ "develop" ]
+  pull_request:
+    branches: [ "develop" ]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 8.0.x
+
+      - run: dotnet restore
+      - run: dotnet build --no-restore
+      - run: dotnet test --no-build --verbosity normal
