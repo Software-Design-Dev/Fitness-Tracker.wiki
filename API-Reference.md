@@ -13,7 +13,7 @@ This is the official documentation of all REST API endpoints for the Fitness Tra
 ---
 
 ## 🔐 Authentication
-### POST `/api/auth/login`
+### POST `/api/auth/login
 Authenticates a user and returns a JWT token.
 
 **Request Body**
@@ -32,9 +32,9 @@ Response
 
 🍎 Calorie Logging
 POST /api/calories
+**Authorization:** ✅ Bearer Token required
 Logs a new calorie entry.
 
-Auth Required: ✅ Bearer Token
 Request Body
 
 json
@@ -55,35 +55,42 @@ Response
 GET /api/calories
 
 Retrieves calorie history for the current user.
+**Authorization:** ✅ Bearer Token required
+**Query Parameters**
+| Parameter | Type   | Required | Description               |
+|-----------|--------|----------|---------------------------|
+| startDate | string | No       | Optional start date filter (YYYY-MM-DD) |
+| endDate   | string | No       | Optional end date filter (YYYY-MM-DD) |
 
-Auth Required: ✅ Bearer Token
-Query Parameters
 
-startDate string Optional filter start date
-endDate   string Optional filter start date
-
+**Response Example**
+```json
 [
-  { "id": "c1", "date": "2025-10-15", "mealType": "breakfast", "calories": 350 }
+  { "id": "c1", "date": "2025-10-15", "mealType": "breakfast", "calories": 350 },
+  { "id": "c2", "date": "2025-10-15", "mealType": "lunch", "calories": 600 }
 ]
+
 
 🏋️ Suggested Exercises
 GET /api/exercises/suggest
+**Authorization:** ✅ Bearer Token required
 
 Generates workout recommendations.
 
-Auth Required: ✅ Bearer Token
-Response
-
+**Response** 
+```json
 [
-  { "exerciseName": "Jogging", "durationMinutes": 25, "estimatedCalories": 220 }
+  { "exerciseName": "Jogging", "durationMinutes": 25, "estimatedCalories": 220 },
+  { "exerciseName": "Push-ups", "durationMinutes": 15, "estimatedCalories": 100 }
 ]
+
 
 💓 Health Check
 GET /health
 
 Confirms API status.
 
-Response
+**Response**
 
 Healthy
 
