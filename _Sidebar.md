@@ -6,3 +6,4 @@
 - [[API Reference]]
 - [[Third Party References]]
 - [[Developer Notes]]
+- [[User Manual]]
