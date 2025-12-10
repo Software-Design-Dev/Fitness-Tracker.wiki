@@ -107,9 +107,6 @@ For additional help, refer to:
 
 ---
 
-# 🎉 User Manual Complete!
-This page provides everything a non-technical user needs to run and use the Fitness Tracker application.
-
 
 
 
