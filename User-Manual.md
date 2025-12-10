@@ -19,6 +19,7 @@ To use this application, users need:
 ### **1️⃣ Clone the Repository**
 Open a terminal and run:
 
+
 git clone https://github.com/Software-Design-Dev/Fitness-Tracker.git
 
 
