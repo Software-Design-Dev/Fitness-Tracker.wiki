@@ -27,6 +27,7 @@ cd Fitness-Tracker
 
 ### **3️⃣ Build & Start the Application**
 Using Docker Compose:
+
 docker compose up --build
 
 
