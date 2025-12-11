@@ -87,6 +87,8 @@ Endpoints are verified using **xUnit**, **Swagger**, and **Postman**.
 
 [[Developer Notes]]
 
+[[User Manual]]
+
 📫 Contact / Credits
 
 Technical Writer & Developer: Jordan Broomfield
